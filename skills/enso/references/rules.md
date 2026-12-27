@@ -98,6 +98,9 @@ real finding, also when nothing fails at run time.
 ## Helpers, and work in the background
 
 - Start all helpers of one step in one message. A helper starts no helpers of its own.
+- Name each helper after your story and its own task, for example `14.197: code and tests` or
+  `14.197: review, test gaps`. The user sees these names while you work. So never use the name of your own run,
+  `Build Story <ref>`, and never the same name twice.
 - Never wake a helper with `SendMessage`. Start a new one. A woken helper does not count as running work, so the loop
   would get your report too early.
 - A helper blocks you: your next step comes only when all helpers of that message are back. So plan no work of your own
