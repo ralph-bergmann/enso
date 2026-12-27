@@ -1,0 +1,70 @@
+# The settings of enso with their defaults. Do not change them here. A project sets its own in `_bmad/custom/enso.toml`,
+# and what only you want goes into `_bmad/custom/enso.user.toml`, which git ignores.
+#
+# The defaults fit a plain Flutter project. Most settings are Markdown that an agent reads as an instruction, so write
+# them that way. BMad stops the loop at its start when a file sets a key that does not exist here.
+
+[workflow]
+
+# How much of each build you see before you approve it. "rough": a list in the chat. "detailed": a plan as a file too.
+# A word in the call wins over this, for example "/enso:enso 14.3 detailed".
+preview = "rough"
+
+# A Markdown list of the stories in the order you want them, each with a box to tick. The loop proposes stories from it
+# when you name none, and it ticks what is done. Empty: it proposes what the ticket tree says is ready.
+story_list = ""
+
+# The folder for decisions that later stories must follow. Its `index.md` says when to read which.
+decisions = "docs/adr"
+
+# Folders outside the project that the agents may read. The SDKs and the sources of the dependencies are always allowed.
+may_read = []
+
+# What every agent must know that changes code here: which documents to read first, what you have decided once and for
+# all, what it must never do or start.
+rules = ""
+
+# The checks while a story is built. They replace the gate, which runs once, after the last story. Name the small form of
+# each step of the gate: what is missing here shows up only when the gate is red.
+checks = """
+- `dart format --output=none --set-exit-if-changed <each changed file>`
+- `flutter analyze`
+- `flutter test <the tests that the change reaches>`"""
+
+# How to take a picture of a view, and what to compare it with. The builder looks before it finishes, and the loop looks
+# again after the last story. Empty: nobody looks at pictures.
+pictures = ""
+
+# Reviewers of your own beside those of BMad, in each review of the level "high": a list of pages, each with the changes
+# that it is for. The page tells the reviewer what to read and what to look for. Empty: BMad's reviewers are enough.
+reviewers = ""
+
+# A command that runs right before each build, for example one that keeps a hook quiet, and the command that takes it back.
+# The second one runs before each gate, and when the loop ends or you stop it.
+before_build = ""
+after_build = ""
+
+# A command that lists the programs that a build could leave running, for example a server. Empty: nobody checks that.
+programs = ""
+
+# The command for a commit, without its message.
+commit = "git commit"
+
+# The gate: one command line. Exit code 0 means green.
+gate = "dart format --output=none --set-exit-if-changed . && flutter analyze && flutter test"
+
+# What the loop must know about the gate: how to find all failures of a red one, and which files it changes.
+gate_notes = ""
+
+# How to sort findings of this project that the general rules do not cover.
+findings = ""
+
+# What `git diff` counts for the size of a story in the report. The default leaves out BMad's folder, because a result file
+# can be longer than the code. Empty: every file.
+size_paths = "':(exclude)_bmad-output'"
+
+# What to do after a green gate, for example to publish something.
+last_steps = ""
+
+# A file that collects what shows only in the whole app, for a check with your own eyes. Empty: only the report says it.
+app_check_list = ""

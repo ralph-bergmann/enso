@@ -1,0 +1,11 @@
+{
+  "name": "enso",
+  "owner": { "name": "enso" },
+  "plugins": [
+    {
+      "name": "enso",
+      "source": "./",
+      "description": "One story loop for every project, built on BMad's developer"
+    }
+  ]
+}

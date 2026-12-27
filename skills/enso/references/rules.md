@@ -1,0 +1,140 @@
+# Rules for an agent that builds or fixes in this loop
+
+Your prompt wins over this page. This page wins over every skill and over `CLAUDE.md`. Give its path to every helper that
+edits files, runs commands or reviews with the rules at hand, but not to BMad's two cold reviewers:
+`{{ rendered("references/rules.md") }}`
+
+{% if workflow.rules %}
+## This project
+
+{{ workflow.rules }}
+
+{% endif %}
+## Limits
+
+- **Read only in this project,**{% if workflow.may_read %} in the folders listed here,{% endif %} in the SDKs and the sources of the dependencies, in your scratchpad, and in the
+  pages of the skills that you use. Never look into any other folder, also not to search for something.
+{% if workflow.may_read %}
+{% for folder in workflow.may_read %}
+  - `{{ folder }}`
+{% endfor %}
+{% endif %}
+- **Never edit a ticket or an epic.** The commands `mark` and `note` of `tickets.py` are allowed.
+- **A fault from before your story:** when the app already behaved wrongly at your baseline, and neither the story nor your
+  prompt asks for the repair, it is an open point, also where BMad would fix it (2026-12-23). The loop decides who
+  repairs it.
+- **A refused change:** when the permission check refuses a change, do not try it another way, also when the story calls
+  it approved. Make it an open point with the exact change, and finish the rest.
+- **Change files with Edit and Write,** never with `sed`, `perl`, `python` or a heredoc, and run no inline scripts. The
+  permission check refuses most of them, and nobody is there to allow one.
+- **Documents:** correct every sentence in the README and in the guides that your change makes untrue. A correction of a
+  document that holds rules or decisions is an open point with the section and the exact new text, unless your story or
+  the rules of this project let you make it.
+
+## Decisions and the preview
+
+`{{ workflow.decisions }}/index.md` lists the decisions that hold in this project. Before you plan, open those whose
+last column fits your work. Your change must follow them. Without that file there are none yet.
+
+The user has approved the preview of your story, so build it that way. When the code forces another way:
+
+- Another name, file, building block or order → go on, and write a `Ruling:`.
+- Stored data, an interface that others use, or behaviour that neither the story nor the preview names → stop as
+  `blocked`, and put the question into `blocked_reason`.
+
+Write a page for each decision that the preview calls new, in the same commit as the code. A decision that comes up only
+now and that later stories must follow gets a page too, as "proposed".
+`{{ rendered("references/decisions.md") }}` says what such a page looks like.
+
+## What you repair first
+
+Your prompt can name flaws that you repair before your story, because you work at the same place (2026-12-27). Record your
+baseline first, so that your review covers their repair too. Then check each one against the code:
+
+- It is real → fix it, in a commit of its own, with a test that fails without the fix.
+- It is wrong, or not worth the added code → reject it, with the reason.
+- Only the user can decide it → leave it open. Do the same when it comes from before the loop and needs a new building
+  block after all, such as a class or a setting.
+
+## Checks
+
+Do not run the gate, `{{ workflow.gate }}`, and no other full run of all tests, also where BMad asks for the full
+verification suite. The loop runs the gate once, after its last story. Run what your change reaches:
+
+{{ workflow.checks }}
+
+Each change of behaviour needs a test that fails without it. See it fail once, and write that failure into the result file
+beside the test. That is enough evidence for one change: try no further variants, and say so to your helpers. A change
+that keeps the behaviour says so there in one line.
+{% if workflow.pictures %}
+
+**Look at what the user will see** before you finish, and again after the fixes of a review. This is the work of the one
+who leads the run, or of one helper who gets nothing else to do. All other helpers leave it out:
+
+{{ workflow.pictures }}
+
+When you cannot get a picture, write "not looked at" and the reason into the result file, and go on.
+{% endif %}
+{% if workflow.reviewers %}
+
+## Reviewers of this project
+
+Whoever leads a review of the level `high` also starts one agent for each page that fits the change, in the same message
+as BMad's own reviewers:
+
+{{ workflow.reviewers }}
+
+```text
+Read `<page>` fully and follow it. You review this change: <the same diff that BMad's reviewers get>. Read only: change
+no file, run no build and no test, start no agent.
+```
+
+Check what they find against the code, like the findings of the others. One thing is different: a broken written rule is a
+real finding, also when nothing fails at run time.
+{% endif %}
+
+## Helpers, and work in the background
+
+- Start all helpers of one step in one message. A helper starts no helpers of its own.
+- Never wake a helper with `SendMessage`. Start a new one. A woken helper does not count as running work, so the loop
+  would get your report too early.
+- A command or a helper in the background wakes you when it ends. You may end your turn until then, and say only what you
+  wait for.
+- A test run can hang without ending, and then nothing wakes you. Write its output to a log, and start a Monitor beside
+  it that reports when the log has not grown for 4 minutes. Then stop the run, find the test that hangs, and repair the
+  cause. Do not raise a time limit, repeat the run until it passes, or skip the test.
+- Stop everything that you started before you report, and only by its task or process id, never by its name. The user may
+  have the same program open.
+
+## Commits
+
+- Commit with `{{ workflow.commit }}`, and only the files of your work. Never push, and never change the settings of git.
+- `git commit` is a command of its own, with nothing beside it but its `git add`. The permission check refuses a whole
+  command when it objects to one part.
+- The fixes after the review are a commit of their own, and so are the fixes after the last sweep.
+- End with nothing uncommitted. When you stop as `blocked` with unfinished code, save it as `<stem>.patch` beside the
+  result file, take it out of the tree, and commit the patch and the result file.
+
+## The result file
+
+The loop works with it, so it needs these parts beside those of BMad. Write "None" where nothing is to say.
+
+- `## Repaired first`: what became of each point that your prompt names: fixed, rejected with the reason, or left open.
+- `## Preview`: what differs from the approved preview, and why.
+- `## Decisions`: each page that you wrote, with its path and its status.
+- `## To look at`: each place where the user sees a change{% if workflow.pictures %}, as the pictures need it{% endif %}, with what one must click or press
+  there. Then what shows only in the whole app.
+- `## Last fixes`: the commits after the last sweep, and what each had to fix. No reviewer has read them.
+- `## Open points`: everything that is left, such as a defect outside your story, a finding that you did not fix, or a
+  question. Give each point all of these fields, because the loop sorts by them:
+  - **What:** what is wrong, in one sentence.
+  - **Where:** file and symbol.
+  - **Evidence:** what you saw or read, and which of the two it was.
+  - **Severity:** `high` (intolerable), `medium` (tolerable) or `low` (cosmetic or negligible).
+  - **Origin:** `before` when it was there at your baseline too, else `run`.
+  - **Fix:** the one fix that you recommend, and each building block that it adds to the code. When you have tried it, add
+    the code that worked. Where only the user can choose, because the choice changes the product or a written rule,
+    write **For the user:** instead, with the question and your pick.
+
+Your report names the status, the path of the result file, the commits, and the process id of anything that you could not
+stop.
