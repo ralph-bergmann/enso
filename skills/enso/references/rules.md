@@ -68,8 +68,10 @@ beside the test. That is enough evidence for one change: try no further variants
 that keeps the behaviour says so there in one line.
 {% if workflow.pictures %}
 
-**Look at what the user will see** before you finish, and again after the fixes of a review. This is the work of the one
-who leads the run, or of one helper who gets nothing else to do. All other helpers leave it out:
+**Look at what the user will see.** Look after the fixes of the review and before the last sweep, so that the sweep also
+covers what you repair then. Look again after the last fixes when they change something that the user sees. Start the
+program for it only while no helper is at work, and stop it before you start the next helper. This is the work of the
+one who leads the run, or of one helper who gets nothing else to do. All other helpers leave it out:
 
 {{ workflow.pictures }}
 
@@ -98,8 +100,9 @@ real finding, also when nothing fails at run time.
 - Start all helpers of one step in one message. A helper starts no helpers of its own.
 - Never wake a helper with `SendMessage`. Start a new one. A woken helper does not count as running work, so the loop
   would get your report too early.
-- A command or a helper in the background wakes you when it ends. You may end your turn until then, and say only what you
-  wait for.
+- A helper blocks you: your next step comes only when all helpers of that message are back. So plan no work of your own
+  beside them. A command in the background does not block you and wakes you when it ends. You may end your turn until
+  then, and say only what you wait for.
 - A test run can hang without ending, and then nothing wakes you. Write its output to a log, and start a Monitor beside
   it that reports when the log has not grown for 4 minutes. Then stop the run, find the test that hangs, and repair the
   cause. Do not raise a time limit, repeat the run until it passes, or skip the test.
@@ -116,6 +119,9 @@ real finding, also when nothing fails at run time.
   result file, take it out of the tree, and commit the patch and the result file.
 
 ## The result file
+
+Keep it up to date while you work. After each step, and before you start the next helper, write under `## Progress` what
+is done, with its commits, and what comes next. When the run is cut off, the next one goes on from there.
 
 The loop works with it, so it needs these parts beside those of BMad. Write "None" where nothing is to say.
 
