@@ -241,8 +241,8 @@ Write the group behind each point in the result file, for example `- **Group:** 
 **A point to fix goes along** with the first later story of this loop that works at the same place, because that agent
 reads the code anyway (2026-12-27). It is the same place when `## Places` in the preview of that story names the file or
 the symbol of the flaw or of its repair. Put the point into the prompt of that story. When the story leaves it open, sort
-it again, but not into group 2. All other points to fix, and those that no story got to, wait for the one fix run at the
-end (2026-12-19).
+it again, but not into group 2. All other points to fix, and those that no story got to, wait for the fix run at the end
+(2026-12-19).
 
 When a story or a fix run had to repair a flaw, write behind its group what became of it. This holds for the old ones that
 a preview took along too: otherwise every later preview finds them again.

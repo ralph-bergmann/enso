@@ -3,7 +3,7 @@
 One story loop for every project. You name the stories, you see how each one will be built, and you say yes once. Then
 BMad's developer builds and reviews them, and enso does the rest: pictures, proof, gate, books and a report.
 
-It is built for BMad 7.3. So far it has run only in a practice project.
+It is built for BMad 7.3. On 2026-12-27 it built its first stories in a real project.
 
 ```text
 /enso:enso 14.3 14.18
@@ -26,7 +26,7 @@ flowchart TD
     subgraph alone[" "]
         build["Build, test and review,<br/>one story after the other"]
         look["Second look:<br/>pictures, proof, last fixes"]
-        fix["One fix run<br/>for all points to fix"]
+        fix["Fix run for what is left,<br/>at most two"]
         gate{"Gate"}
         repair["Fix run for the gate,<br/>at most two"]
         books["Books:<br/>stories done, list ticked"]
@@ -55,7 +55,8 @@ flowchart TD
    repairs it first.
 5. **Second look.** After the last story, enso looks at pictures of what has changed, if the project says how to take
    them. One agent for each story checks what was asked and what proves it. Another one reads the last fixes, which
-   nobody has reviewed yet. Then one fix run works off what is left to repair and needs no decision of yours.
+   nobody has reviewed yet. Then one fix run works off what is left to repair and needs no decision of yours. When it
+   finds one more flaw that matters and has a small repair, a second fix run follows, but never a third.
 6. **Gate.** The full test run of the project comes after the last change. When it is red, enso looks for all failures,
    and at most two fix runs repair them. What is still red then, or what only you can decide, becomes one question at
    the end of the report. Until that is settled, the stories count as built, not as done.

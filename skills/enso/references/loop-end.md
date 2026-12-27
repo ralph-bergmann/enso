@@ -55,7 +55,7 @@ loop.
 One fix run works off all points to fix that no later story has repaired. When there are none, there is no fix run.
 
 1. Write the points into `{{ initiative_folder }}/fix-run-<date>.md`, and commit the file. A second one on the same day
-   gets a number behind the date.
+   gets a number behind the date, in its title too.
 
    ```markdown
    # Fix run of <date>: <Stories <refs>, or: the gate after Stories <refs>>
@@ -67,7 +67,7 @@ One fix run works off all points to fix that no later story has repaired. When t
 
    ## FIX-01 <what is wrong, in one sentence>
 
-   - From: <Story <ref>, or a picture, the proof or the reader at the end of the loop>
+   - From: <Story <ref>, or a picture, the proof, the reader or the first fix run at the end of the loop>
    - Where: <file and symbol>
    - Severity: <high, medium or low>
    - Origin: <before or run>
@@ -95,13 +95,18 @@ One fix run works off all points to fix that no later story has repaired. When t
    `workflow.orchestrator=true`, as for a story.
 3. Check its result as in step 5 of the loop. It has no ticket, so there is nothing to mark. When it stays `blocked` or
    was cut off again and again, its points are for the user, and the loop goes on, because the stories themselves are
-   done. Sort its own open points too. There is no second fix run for them (2026-12-19), so what would be a fix is
-   `noted` when it is `low`, and else for the user.
+   done.
 4. Read its whole diff yourself, because its last fix has no reviewer either. Bring the tables "asked and proven" up to
-   date: which row has its proof now, and which one is no longer true? The second kind is for the user.
+   date: which row has its proof now, and which one is no longer true? The second kind is a point to sort.
 {% if workflow.pictures %}
 5. Take the pictures again that belong to its points, and one of every other place that its result file lists.
 {% endif %}
+
+**A second fix run** (2026-12-27). Sort the points that the fix run left open, and what its diff{% if workflow.pictures %} or a picture{% endif %} showed.
+When a point to fix is `medium` or `high` and its repair is small, start a second fix run in the same way, without
+asking. The other points to fix with a small repair go along. There is no third one, and what a fix run for the gate or
+for an answer of the user leaves open starts no run either. A point to fix that gets no run is `noted` when it is `low`,
+and else for the user.
 
 ## 3. The gate
 
@@ -214,6 +219,10 @@ Then the whole loop:
 - the last steps of the project, and what failed there;
 {% endif %}
 - an epic whose last ticket is done now: propose `bmad-method:bmad-retrospective`.
+
+**Look each fault up in the code before you describe it** (2026-12-27), in every part of the report, because a run can
+have described it wrongly. Two or three sentences are enough: what the user does, what happens then, and which part of
+that somebody has seen, in a test or in the running app, and which part is only read in the code.
 
 Then one list of everything that waits for the user, the worst first, and faults in the app before everything else. Only
 the failures of a red gate stand above it. These belong here too: a story that lacks something, a step that a story left

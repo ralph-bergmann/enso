@@ -66,6 +66,11 @@ verification suite. The loop runs the gate once, after its last story. Run what 
 Each change of behaviour needs a test that fails without it. See it fail once, and write that failure into the result file
 beside the test. That is enough evidence for one change: try no further variants, and say so to your helpers. A change
 that keeps the behaviour says so there in one line.
+
+**Each case that the story names needs a test too** (2026-12-27). Go through every criterion: each screen, key or state
+that the story lists for it must occur in one of its tests, but not every combination of them. That two cases run
+through the same code is no reason to leave one out, because a test must notice when that changes. So a finding that
+such a test is missing is real. One test may go through several cases when its failure names the case.
 {% if workflow.pictures %}
 
 **Look at what the user will see.** Look after the fixes of the review and before the last sweep, so that the sweep also
