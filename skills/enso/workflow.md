@@ -59,6 +59,9 @@ what only the user can decide goes into the report. You edit tickets and books, 
 {% else %}
    from the top of `T next`.
 {% endif %}
+   Then call `mcp__ccd_session_mgmt__set_session_title` with `session_id: "self"` and the title `Enso loop <refs>`, for
+   example `Enso loop 14.3 14.18`. The app makes a title from the call alone, and takes the numbers for versions.
+   Without that tool, go on.
 4. **Each story.** Look at `T find <ref>`. A story with an empty `status` is not begun, which is the normal case. Ask the
    user about all others, and about the points below, in one message:
 
@@ -167,7 +170,8 @@ After the yes, and when no gap is open:
 6. Keep the Mac awake: call `mcp__ccd_host__request_keep_awake` with `until: "session_idle"`. That holds for twelve hours
    at most, so call it again before each build. Without that tool, tell the user that the Mac must not go to sleep. The
    display may go off, and the screen may lock.
-7. Tell the user the final order, what followed from their answers, and that the loop now runs alone. Then start.
+7. When the stories or their order have changed since step 1, set the title of the session again.
+8. Tell the user the final order, what followed from their answers, and that the loop now runs alone. Then start.
 
 ## 5. Build
 

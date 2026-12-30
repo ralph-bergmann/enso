@@ -71,9 +71,10 @@ A loop is there to finish stories, not to make new ones. So it proposes one new 
 severe. A big fault that the app had before stays noted in the result file of the story. The preview of the next story
 that works at its place brings it up, and you decide whether that story repairs it too.
 
-In the desktop app, enso keeps the Mac awake while it works alone. In the terminal you do that yourself. Every half
-hour, a timer lets the waiting session read its prompt cache, because writing it again would cost many times as much.
-The timer does nothing else, so after a usage limit the loop goes on only when you write.
+In the desktop app, enso names its session after the stories, for example `Enso loop 14.3 14.18`, and keeps the Mac
+awake while it works alone. In the terminal you do both yourself. Every half hour, a timer lets the waiting session read
+its prompt cache, because writing it again would cost many times as much. The timer does nothing else, so after a usage
+limit the loop goes on only when you write.
 
 ## Load it into a project
 
