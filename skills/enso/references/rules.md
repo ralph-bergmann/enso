@@ -111,6 +111,9 @@ real finding, also when nothing fails at run time.
 - A helper blocks you: your next step comes only when all helpers of that message are back. So plan no work of your own
   beside them. A command in the background does not block you and wakes you when it ends. You may end your turn until
   then, and say only what you wait for.
+- "In the background" means `run_in_background` of the Bash tool, never `&`, also not in a script (2026-12-30). A shell
+  without job control lets what it starts with `&` ignore SIGINT, so tests that send Ctrl+C turn red. When a script
+  needs something beside a test run, that goes into the background, and the tests stay in the foreground.
 - A test run can hang without ending, and then nothing wakes you. Write its output to a log, and start a Monitor beside
   it that reports when the log has not grown for 4 minutes. Then stop the run, find the test that hangs, and repair the
   cause. Do not raise a time limit, repeat the run until it passes, or skip the test.

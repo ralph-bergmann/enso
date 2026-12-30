@@ -116,6 +116,11 @@ After the last change, run {% if workflow.after_build %}`{{ workflow.after_build
 {{ workflow.gate }}
 ```
 
+"In the background" means `run_in_background` of the Bash tool, never `&`, also not in a script (2026-12-30). A shell
+without job control lets a program that it starts with `&`, and all its children, ignore SIGINT, so tests that send
+Ctrl+C turn red. When a script needs something beside the gate, such as a measurement, that goes into the background,
+and the gate stays in the foreground of the script.
+
 Start a Monitor beside it that reports the end, and also when the log has not grown for 4 minutes, because a gate can
 hang without ending (2026-12-23). Give the Monitor `timeout_ms: 1800000`, and start it again when it runs out before the
 gate ends. A gate that hangs counts as red: stop it by its task id.
@@ -125,7 +130,9 @@ gate ends. A gate that hangs counts as red: stop it by its task id.
 {% endif %}
 
 **Red.** Most gates stop at their first failure. So look for all failures before you decide what comes next (2026-12-26),
-also inside a red step: a test that stops at its first failure can hide a second one.
+also inside a red step: a test that stops at its first failure can hide a second one. When only tests that send a signal
+are red, first check how the gate was started (2026-12-30). If it was with `&`, start it again without, before any fix
+run.
 
 Then start a fix run as in section 2. In its file, each failure is a point. "From" names the step of the gate and the
 story that likely caused it. "Severity" is `low` when only a text, the format or a number is wrong, else `medium`.
