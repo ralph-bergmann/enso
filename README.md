@@ -77,17 +77,13 @@ The timer does nothing else, so after a usage limit the loop goes on only when y
 
 ## Load it into a project
 
-Once on each computer, run this in the folder of enso, the one that holds this README:
+Once on each computer, in any folder:
 
 ```bash
-claude plugin marketplace add ./
+claude plugin marketplace add ralph-bergmann/enso
 ```
 
-Claude Code then reads enso straight from that folder, so a change is there in the next session. On a computer without
-the folder, add `ralph-bergmann/enso` instead of `./`: then enso comes from GitHub, and a change arrives with a new
-version. Claude Code allows only one of the two sources at a time, because both have the name `enso`.
-
-In each project, run this in the folder of the project:
+Then in the folder of each project:
 
 ```bash
 claude plugin install enso@enso --scope local
@@ -99,12 +95,23 @@ Then start a new session there and set it up:
 /enso:setup
 ```
 
-It sets up BMad when that is missing, looks at the project, and proposes the settings in one message. For choices such as
-the depth of the review, it explains each option. When you have an old loop skill, name it behind the command: enso
+It sets up BMad when that is missing, looks at the project, and proposes the settings in one message. For choices such
+as the depth of the review, it explains each option. When you have an old loop skill, name it behind the command: enso
 turns its rules into settings, and leaves the skill as it is.
 
 Run the same command after enso has changed. It then asks only about settings that are new or gone. For that it notes in
 `_bmad/custom/config.toml` which ones you have been asked about.
+
+### To work on enso itself
+
+Clone this repository, and run this in its folder instead of the first command:
+
+```bash
+claude plugin marketplace add ./
+```
+
+Claude Code then reads enso straight from that folder, so a change is there in the next session, also without a new
+version. Only one of the two sources can be there at a time, because both have the name `enso`.
 
 ## Settings
 
