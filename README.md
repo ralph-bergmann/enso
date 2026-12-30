@@ -77,12 +77,17 @@ The timer does nothing else, so after a usage limit the loop goes on only when y
 
 ## Load it into a project
 
-Run both commands in the folder of the project. Claude Code then reads enso straight from this folder, so a change is
-there in the next session.
+Once on each computer, run this in the folder of enso, the one that holds this README:
 
 ```bash
-claude plugin marketplace add <this folder>
+claude plugin marketplace add ./
 ```
+
+Claude Code then reads enso straight from that folder, so a change is there in the next session. On a computer without
+the folder, add `ralph-bergmann/enso` instead of `./`: then enso comes from GitHub, and a change arrives with a new
+version. Claude Code allows only one of the two sources at a time, because both have the name `enso`.
+
+In each project, run this in the folder of the project:
 
 ```bash
 claude plugin install enso@enso --scope local
