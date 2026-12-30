@@ -6,6 +6,8 @@ runs and which file is for whom. Read it first.
 ## This repository is public
 
 - Push only when the user asks. Some projects load enso from GitHub, so each push is a release for them.
+- Before a push that changes the plugin, raise `version` in `.claude-plugin/plugin.json`. Without a new number, these
+  projects keep their old copy.
 - Before a push, look for names of people, projects and companies, for local paths and for keys, also in the commit
   messages. Say in which file and line a hit is, but never print the name itself.
 - No page names a project that uses enso. Write "a project" or "the practice app".

@@ -1,5 +1,6 @@
 {
   "name": "enso",
+  "description": "The marketplace of enso, a story loop for Claude Code",
   "owner": { "name": "enso" },
   "plugins": [
     {
