@@ -19,6 +19,10 @@ edits files, runs commands or reviews with the rules at hand, but not to BMad's 
   - `{{ folder }}`
 {% endfor %}
 {% endif %}
+{% if workflow.workspace_of %}
+- **Work only in the workspace of this loop.** It is the folder that holds this page below `_bmad/render/`. Never read
+  or change anything in `{{ workflow.workspace_of }}`: the user, or another loop, works there.
+{% endif %}
 - **Never edit a ticket or an epic.** The commands `mark` and `note` of `tickets.py` are allowed.
 - **A fault from before your story:** when the app already behaved wrongly at your baseline, and neither the story nor your
   prompt asks for the repair, it is an open point, also where BMad would fix it (2026-12-23). The loop decides who

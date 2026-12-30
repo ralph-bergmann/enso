@@ -65,7 +65,7 @@ flowchart TD
 7. **Books.** When the gate is green, enso marks the stories as done and ticks them in your list. Then come the last
    steps of the project, for example to publish something.
 8. **Report.** It says what was built, what proves it, and what waits for you. A repair that you decide then is done at
-   once.
+   once. It also proposes what the next loop can do better, in the settings of the project and in enso itself.
 
 A loop is there to finish stories, not to make new ones. So it proposes one new ticket at most, unless an old fault is
 severe. A big fault that the app had before stays noted in the result file of the story. The preview of the next story
@@ -88,6 +88,19 @@ claude plugin marketplace add <this folder>
 claude plugin install enso@enso --scope local
 ```
 
+Then start a new session there and set it up:
+
+```text
+/enso:setup
+```
+
+It sets up BMad when that is missing, looks at the project, and proposes the settings in one message. For choices such as
+the depth of the review, it explains each option. When you have an old loop skill, name it behind the command: enso
+turns its rules into settings, and leaves the skill as it is.
+
+Run the same command after enso has changed. It then asks only about settings that are new or gone. For that it notes in
+`_bmad/custom/config.toml` which ones you have been asked about.
+
 ## Settings
 
 `skills/enso/customize.toml` lists the settings with their defaults, which fit a plain Flutter project. A project puts its
@@ -100,6 +113,19 @@ questions for each story, and `bmad-agent-dev.toml` holds how deep a review goes
 
 At its start BMad makes finished pages from enso and these settings, in `_bmad/render/enso/`. A loop that already runs
 keeps its pages, so you can change enso meanwhile.
+
+## Several loops at once
+
+This is an experiment, for jj repositories with `.git` beside `.jj`. With `workspace = true`, each loop makes a jj
+workspace beside the project, for example `app-enso-14.3`, and works only there. So you can start a second loop in
+another session, and go on working in the project yourself.
+
+- A workspace starts at your last local commit. Do not rewrite that commit while a loop runs, for example with
+  `jj rebase`.
+- It has build folders of its own. So the first build takes longer, and each loop needs the room for them.
+- At the end the loop asks whether to bring its work back and to delete the workspace. After your yes it merges in the
+  workspace, resolves the conflicts, and runs the gate again when the project has moved. Your project changes only when
+  that is green.
 
 ## With an API key
 
@@ -114,8 +140,10 @@ the timer would write it again. Such a project needs this entry in its `.claude/
 
 | File | Who reads it |
 | --- | --- |
+| `skills/setup/SKILL.md` | The session that sets enso up |
 | `skills/enso/workflow.md` | The session, from the start to the last build |
 | `skills/enso/references/loop-end.md` | The session, after the last build |
+| `skills/enso/references/workspace.md` | The session, only when the loop has a workspace of its own |
 | `skills/enso/references/rules.md` | Every agent that builds or fixes |
 | `skills/enso/references/preview.md` | The agents that show you how a story will be built |
 | `skills/enso/references/proof.md` | The agents that check what was asked and what proves it |

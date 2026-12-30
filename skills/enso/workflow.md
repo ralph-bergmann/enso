@@ -1,6 +1,11 @@
 {% if workflow.preview not in ("rough", "detailed") %}
 {{ halt("workflow.preview must be rough or detailed, not " ~ workflow.preview) }}
 {% endif %}
+{% if workflow.workspace and not workflow.workspace_of %}
+# enso: first a workspace
+
+Read `{{ rendered("references/workspace.md") }}` fully and follow it. It makes a workspace and starts the loop there.
+{% else %}
 # enso: the loop
 
 You lead this loop, and agents build the stories. Up to the end of step 4 you may ask. After it you never ask again:
@@ -36,6 +41,14 @@ what only the user can decide goes into the report. You edit tickets and books, 
    runs, and raise the number in `{skill-root}/workflow.md` when that is done.
 2. **Repository.** The loop builds on the branch that is checked out. `git status --short` shows open changes → show
    them to the user, and go on only when they may stay as they are.
+{% if workflow.workspace_of %}
+   This loop works in a workspace of its own, `<folder>`, and `{project-root}` stands for it. Nothing in
+   `{{ workflow.workspace_of }}` may change. HEAD is detached here, and that is right: where a prompt names the branch,
+   write "the detached HEAD in `<folder>`". Tell the user not to rewrite the commits on which the loop builds while it
+   runs, for example with `jj rebase` or `jj squash`, because jj then rewrites the commits of the loop too. Other loops
+   can run at the same time. So when a story needs something of which there is only one, such as a phone or a port, say
+   that in the message of step 4.
+{% endif %}
 {% if workflow.programs %}
    Note also what `{{ workflow.programs }}` shows. These programs belong to the user.
 {% endif %}
@@ -274,3 +287,4 @@ a preview took along too: otherwise every later preview finds them again.
 ## 6. End
 
 After the last story, and when the loop ends early, read `{{ rendered("references/loop-end.md") }}` fully and follow it.
+{% endif %}

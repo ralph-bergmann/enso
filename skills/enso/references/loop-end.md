@@ -220,8 +220,7 @@ many points wait for the user. Then one block for each story:
 Then the whole loop:
 
 - the points that a later story repaired, and the fix runs with their commits and sizes;
-- the gate: green or red, how long it took, and which baselines it changed. For each failure, propose the check that
-  would have found it during the build, for `checks` in `_bmad/custom/enso.toml`;
+- the gate: green or red, how long it took, and which baselines it changed;
 {% if workflow.last_steps %}
 - the last steps of the project, and what failed there;
 {% endif %}
@@ -241,12 +240,27 @@ noted point that is `high`, and for one that is `medium`: the one that harms the
 sentence on what must happen. Never write a ticket on your own (2026-12-01). Name the other noted points in one line each.
 Then say how many tickets were open before the loop and how many are open now: `T status` lists all, and open are those
 that are neither `done` nor `dropped`.
+
+**What the next loop can do better** (2026-12-30). Propose only what something in this loop has shown, and say what that
+was. Finding nothing is a good result. Change nothing before the yes of the user.
+
+- For this project: the setting in `_bmad/custom/enso.toml`, with its new text. For each failure of the gate, that is
+  the check that would have found it during the build.
+- For enso itself: what holds in every project. The user takes it into the repository of enso, so write it so that
+  somebody without this session understands it.
 {% if workflow.app_check_list %}
 
 End with the number of points in `{{ workflow.app_check_list }}`, and with the command that checks them, if the project
 has one.
 {% endif %}
 
+{% if workflow.workspace_of %}
+**The workspace.** When the gate is green, the last question of the report is whether you bring this work back into
+`{{ workflow.workspace_of }}` and then delete the workspace. After the yes, carry out the other answers first. Then read
+`{{ rendered("references/workspace.md") }}` and follow it. After a no, or while the gate is red, everything stays, and you
+say in which folder. The user can ask for it later.
+
+{% endif %}
 When the user answers, carry the answers out and commit them: a note on a ticket, a ticket that they want, a setting. A
 repair that they have decided is no new story (2026-12-27): do it now, with a fix run as in section 2, and then the gate
 and section 4 again. A story that stayed `built` after a green gate is `done` when its repair is in, or when the user

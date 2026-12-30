@@ -68,3 +68,12 @@ last_steps = ""
 
 # A file that collects what shows only in the whole app, for a check with your own eyes. Empty: only the report says it.
 app_check_list = ""
+
+# An experiment, only for a jj repository with `.git` beside `.jj`. true: each loop makes a jj workspace of its own and
+# works there, so that several loops can run at the same time. At its end it asks whether to bring its work back and to
+# delete the workspace. Each workspace needs room for build folders of its own.
+workspace = false
+
+# No setting: a loop in a workspace gets the folder of the project here, by itself. Never set it in a file, and never
+# ask for it.
+workspace_of = ""

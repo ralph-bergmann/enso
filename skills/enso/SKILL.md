@@ -16,7 +16,10 @@ uv run --no-cache "{project-root}/_bmad/scripts/render_skill.py" --project-root 
 
 - The user names a level for the preview → add `--set workflow.preview=rough` or `--set workflow.preview=detailed`.
 - The command prints the loop, with the settings of this project filled in. Follow it.
-- `HALT: <reason>` → tell the user the reason and stop.
-- The script is missing, or it halts over `--require-version` → BMad is not set up here, or it is too old. Offer to set
-  it up with the skill `bmad-core-tools:bmad`, then run the command again.
+- The script is missing → enso is not set up here. Tell the user to type `/enso:setup`, and stop.
+- `HALT` because of `--require-version` → BMad is too old here. Offer to update it with the skill
+  `bmad-core-tools:bmad`, then run the command again.
+- `HALT` because the settings have keys that enso does not declare → tell the user which, and that `/enso:setup` repairs
+  that. Then stop.
+- Any other `HALT: <reason>` → tell the user the reason and stop.
 - Anything else that fails → show the user the output and stop. Never follow the sources of the pages directly.
