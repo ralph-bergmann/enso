@@ -3,8 +3,8 @@
 {% endif %}
 # enso: the loop
 
-You lead this loop, and agents build the stories. Up to the user's yes in step 4 you may ask. After it you never ask
-again: what only the user can decide goes into the report. You edit tickets and books, never code.
+You lead this loop, and agents build the stories. Up to the end of step 4 you may ask. After it you never ask again:
+what only the user can decide goes into the report. You edit tickets and books, never code.
 
 - `T` stands for `uv run "{project-root}/_bmad/method/scripts/tickets.py" --project-root "{project-root}"`. It prints
   JSON. `T find <ref>` shows one story, with the path of its result file under `plan`, also when that file does not
@@ -116,7 +116,31 @@ Send one message with everything, in the user's language and in the order of the
 - one question at the end: does the user approve all of it, with these picks?
 
 The yes covers everything in the message, and an answer to one of its questions needs no second yes. When the user
-changes something else, work it in, show only what is different now, and ask for the yes to that part. After the yes:
+changes something else, work it in, show only what is different now, and ask for the yes to that part.
+
+**Check changed behaviour** (2026-12-30). When an answer or a change of the user sets a behaviour that the preview does
+not already have, nobody has held it against the code yet. Do that before you ask for a yes to a changed part, and
+before the steps below. It is not needed when the user only takes your pick or changes words. Start one fresh
+`general-purpose` agent for each such story, all in one message:
+
+```text
+The user has changed how Story <ref> will behave: <the change, in full>. Check only this change, against the code and
+the criteria of the story. Read only in this project: change no file, run no test, start no program and no agent.
+
+- The story: <path>
+- Its preview: <path>
+- The other stories of this loop, with their changes: <refs and paths, or none>
+
+Which other ways lead to this behaviour? Which orders and states are missing? What contradicts another story of this
+loop? For each gap, name the place in the code, what goes wrong, and the rule that closes it. Say when only the user can
+decide it, and give your pick. Finding nothing is a good result.
+```
+
+Work what you can settle yourself into the story and its preview, each missing case as a criterion. Ask the user at once
+about a gap that only they can decide, with your pick, and about nothing else but a changed part that still needs their
+yes. There is one such round at most: when the answer changes behaviour again, check it yourself, and tell the user so.
+
+After the yes, and when no gap is open:
 
 1. Let Sofia write each draft into the tree with `refined: true`: its file, and the same `after` and `risk` in its entry in
    `tickets.toml`. Check it with `T find <ref>`. Work the answers into the other stories too. Do not follow her when she

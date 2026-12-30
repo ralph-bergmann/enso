@@ -48,7 +48,9 @@ flowchart TD
    reused, what the agent decided, which old flaws at these places it repairs too, and each new decision that later
    stories must follow.
 3. **Your yes.** You get one message with all stories, previews and questions, and each question comes with a
-   recommendation. Nothing is built before your yes. After it, nobody asks you anything until the report.
+   recommendation. Nothing is built before your yes. When you change how a story behaves, an agent checks that against
+   the code first, and a gap that only you can decide comes back to you at once. When the loop says that it runs alone,
+   nobody asks you anything until the report.
 4. **Build.** Amelia, BMad's developer, builds one story after the other, each with a fresh agent. Each story is
    reviewed, and she fixes what the review found. Then enso sorts what is left open. It repairs every flaw of the stories
    in this loop, and each small one that the app had before. When a later story works at the same place, that story
