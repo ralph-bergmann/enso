@@ -1,6 +1,6 @@
 {
   "name": "enso",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "One story loop for every project, built on BMad's developer",
   "author": { "name": "Ralph Bergmann" },
   "icon": "./.claude-plugin/icon.png"
