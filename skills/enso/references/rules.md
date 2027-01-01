@@ -29,6 +29,9 @@ edits files, runs commands or reviews with the rules at hand, but not to BMad's 
   repairs it.
 - **A refused change:** when the permission check refuses a change, do not try it another way, also when the story calls
   it approved. Make it an open point with the exact change, and finish the rest.
+- **A trial with a program of the user,** such as an editor: look first whether it runs, with `pgrep -fl <name>`. When
+  it does, the trial can land in their open windows. Leave it out then, and make what nobody has tried an open point
+  (2027-01-01).
 - **Change files with Edit and Write,** never with `sed`, `perl`, `python` or a heredoc, and run no inline scripts. The
   permission check refuses most of them, and nobody is there to allow one.
 - **Documents:** correct every sentence in the README and in the guides that your change makes untrue. A correction of a

@@ -19,6 +19,9 @@ what only the user can decide goes into the report. You edit tickets and books, 
 - Where the loop stands is on disk: in the tickets, in the result files beside them and in the commits. After your
   context was compacted, read this page again: `{{ rendered("workflow.md") }}`. From step 6 on, read
   `{{ rendered("references/loop-end.md") }}` again too.
+- Before you try something out with a program of the user, such as an editor, look whether it runs: `pgrep -fl <name>`.
+  When it does, the trial can land in their open windows, so ask first. After step 4, leave it out instead, and say in
+  the report what nobody has tried (2027-01-01).
 - After a usage limit, or when the server is overloaded, every new attempt fails too. Start nothing then and end your
   turn. Go on where the loop stopped when the user writes.
 - When the user stops the loop, delete the timer of step 5 at once{% if workflow.after_build %}, run `{{ workflow.after_build }}`{% endif %} and wait.
@@ -94,6 +97,10 @@ you ask nothing story by story.
    `tickets.py` does not see a draft in your scratchpad, so tell the agent to open the files that the draft names. Work
    in what it wants to have fixed, and each suggestion that changes neither what the story asks for nor its size. All the
    rest becomes a question for step 4.
+4. **Order** (2027-01-01). A new prerequisite in the `after` of a draft can make two epics wait for each other.
+   `tickets.py` finds that only in a tree. So copy `{{ initiative_folder }}` into your scratchpad, put the drafts into
+   the copy, and run `T status <copy>`. When `undeclared_after` or `order_conflict` shows more than for the real tree,
+   take the prerequisite out again and write `Built right after <ref>.` into the Notes. The order of the loop is enough.
 
 - No run may edit a ticket or an epic. When a criterion asks for that, change the text in step 4. When the text becomes
   true only with the finished story, put it into the Notes as "applied by the loop after the gate".
