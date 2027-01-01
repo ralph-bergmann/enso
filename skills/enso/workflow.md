@@ -248,7 +248,9 @@ for. Leave its uncommitted changes alone.
 **Sort its open points.** First add to them, in the result file, the faults beside the story that its preview left alone.
 When a point says `origin: before`, look it up in the code before the loop: an earlier run of this loop may have made it,
 and then it is `run`. A loop is there to finish stories, not to make new ones (2026-12-27). So it repairs all flaws of its
-own stories, and the small ones that it finds on the way. Each point goes into the first group that fits:
+own stories, and the small ones that it finds on the way. A point that departs from an acceptance criterion is fixed, or
+it is for the user. It is never "nothing to do" and never "noted" (2027-01-01). Each other point goes into the first group
+that fits:
 
 1. **Nothing to do:** it is only a record, or a later ticket or an earlier point of this loop already names the same fix.
    When that earlier point counts as fixed, its fix did not work: go on with group 2, and say so in the point.

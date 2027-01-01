@@ -105,8 +105,8 @@ One fix run works off all points to fix that no later story has repaired. When t
 **A second fix run** (2026-12-27). Sort the points that the fix run left open, and what its diff{% if workflow.pictures %} or a picture{% endif %} showed.
 When a point to fix is `medium` or `high` and its repair is small, start a second fix run in the same way, without
 asking. The other points to fix with a small repair go along. There is no third one, and what a fix run for the gate or
-for an answer of the user leaves open starts no run either. A point to fix that gets no run is `noted` when it is `low`,
-and else for the user.
+for an answer of the user leaves open starts no run either. A point to fix that gets no run is `noted` when it is `low`
+and departs from no acceptance criterion, and else for the user.
 
 ## 3. The gate
 
