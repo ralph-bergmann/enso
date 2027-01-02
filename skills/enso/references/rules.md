@@ -37,6 +37,9 @@ edits files, runs commands or reviews with the rules at hand, but not to BMad's 
 - **Documents:** correct every sentence in the README and in the guides that your change makes untrue. A correction of a
   document that holds rules or decisions is an open point with the section and the exact new text, unless your story or
   the rules of this project let you make it.
+- **Temporary files only in your scratchpad,** also a copy of an old test that proves something, and never in a folder
+  of the project (2027-01-02). A test run picks up such a copy, and the permission check can refuse to delete it. When
+  a copy runs only inside the project, use a Git worktree in your scratchpad. Tell this to every helper.
 
 ## Decisions and the preview
 
@@ -126,6 +129,8 @@ real finding, also when nothing fails at run time.
   cause. Do not raise a time limit, repeat the run until it passes, or skip the test.
 - Stop everything that you started before you report, and only by its task or process id, never by its name. The user may
   have the same program open.
+- Give the log of each run a new name, for example with the time in it (2027-01-02). A Monitor that starts before the run
+  has written anything otherwise reads the log of the run before, and reports its result.
 
 ## Commits
 

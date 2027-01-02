@@ -123,7 +123,9 @@ and the gate stays in the foreground of the script.
 
 Start a Monitor beside it that reports the end, and also when the log has not grown for 4 minutes, because a gate can
 hang without ending (2026-12-23). Give the Monitor `timeout_ms: 1800000`, and start it again when it runs out before the
-gate ends. A gate that hangs counts as red: stop it by its task id.
+gate ends. A gate that hangs counts as red: stop it by its task id. Give the log of each run a new name, for example with
+the time in it (2027-01-02). A Monitor that starts before the run has written anything otherwise reads the log of the run
+before, and reports its result.
 {% if workflow.gate_notes %}
 
 {{ workflow.gate_notes }}
